@@ -359,6 +359,7 @@
         };
         Object.entries(values).forEach(([id, text]) => { const n = $(id); if (n) n.textContent = text; });
         el.sheetTitle.textContent = title;
+        if (el.sheetHint) el.sheetHint.textContent = t('lightbox.sheetHint');
 
         const note = (zh ? (artwork.curatorNote || artwork.curatorNoteEn) : (artwork.curatorNoteEn || artwork.curatorNote)) || '';
         // Each verse line is its own block, so a line that wraps can hang (css/lightbox.css)
@@ -848,7 +849,7 @@
         if (!el.box) return;
         Object.assign(el, {
             stage: $('lbStage'), img: $('lightboxImage'), panel: $('lbPanel'), film: $('lbFilmstrip'),
-            counter: $('lbCounter'), hint: $('lbHint'), sheetTitle: $('lbSheetTitle'), sheetHandle: $('lbSheetHandle'),
+            counter: $('lbCounter'), hint: $('lbHint'), sheetTitle: $('lbSheetTitle'), sheetHint: $('lbSheetHint'), sheetHandle: $('lbSheetHandle'),
             prev: el.box.querySelector('.nav-arrow.prev'), next: el.box.querySelector('.nav-arrow.next'),
             close: $('lbClose'), share: $('lbShare'), infoToggle: $('lbInfoToggle'),
             zoomIn: $('lbZoomIn'), zoomOut: $('lbZoomOut'), zoomLevel: $('lbZoomLevel')

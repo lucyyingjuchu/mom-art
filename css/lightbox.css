@@ -319,7 +319,7 @@
 /* ---------- phones ---------- */
 @media (max-width: 768px) {
     .lightbox {
-        --lb-sheet-peek: 64px;
+        --lb-sheet-peek: 84px;
         grid-template-rows: minmax(0, 1fr);
         background: rgba(0, 0, 0, var(--lb-backdrop, 1));
     }
@@ -413,13 +413,25 @@
         font: 600 1rem/1.3 Georgia, "Noto Serif TC", serif;
     }
 
-    .lb-sheet-title::after {
-        content: "  ⌃";
+    /* second line of the closed sheet: tells visitors the poem, note and collecting are here */
+    .lb-sheet-hint {
+        max-width: 100%;
+        margin-top: -4px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
         color: var(--warm-500);
-        font-size: 0.85rem;
+        font: 500 0.875rem/1.3 var(--font-body);
+        letter-spacing: 0.04em;
     }
 
-    .lightbox.sheet-open .lb-sheet-title { visibility: hidden; }
+    .lb-sheet-hint::after {
+        content: "  ⌃";
+        font-size: 0.8rem;
+    }
+
+    .lightbox.sheet-open .lb-sheet-title,
+    .lightbox.sheet-open .lb-sheet-hint { visibility: hidden; }
 
     .lb-panel-body { padding: 4px 20px 24px; }
 
@@ -983,7 +995,8 @@ html[lang="en"] .verse-line:only-child { padding-left: 0; text-indent: 0; } /* p
 
 @media (max-width: 768px) {
     /* title moves left to make room for the pills on the right */
-    .lb-sheet-handle:has(.prints-pill) .lb-sheet-title {
+    .lb-sheet-handle:has(.prints-pill) .lb-sheet-title,
+    .lb-sheet-handle:has(.prints-pill) .lb-sheet-hint {
         align-self: stretch;
         text-align: left;
         padding-right: 9.5rem;

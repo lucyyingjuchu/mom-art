@@ -195,6 +195,7 @@ const LANGUAGE_DATA = {
         
         // Lightbox
         lightbox: {
+            sheetHint: "About & collecting",
             availableStatus: "Inquire",
             priceLabel: "Price",
             priceOnRequest: "on request",
@@ -538,6 +539,7 @@ const LANGUAGE_DATA = {
         
         // Lightbox
         lightbox: {
+            sheetHint: "作品賞析與典藏",
             availableStatus: "洽詢此作",
             priceLabel: "典藏價",
             priceOnRequest: "請洽詢",
