@@ -52,7 +52,7 @@ const CONTACT_FORM_TEXTS = {
             customerPhone: "電話",
             customerLine: "LINE ID",
             customerEmail: "Email",
-            shipTo: "寄送地區",
+            shipTo: "寄送地區（選填）",
             shipToPlaceholder: "例如：台中、美國加州",
             note: "留言（選填）",
             notePlaceholder: "例如想問的問題",
@@ -107,7 +107,7 @@ const CONTACT_FORM_TEXTS = {
             // Contact info fields
             customerName: "Name",
             customerEmail: "Email",
-            shipTo: "Shipping destination",
+            shipTo: "Shipping destination (optional)",
             shipToPlaceholder: "For example: California, USA",
             note: "Message (optional)",
             notePlaceholder: "For example, any questions about the work",
@@ -219,8 +219,8 @@ function generateContactInfoSection() {
             ${generateContactMethodsSection()}
             <div class="form-row">
                 <div class="form-group">
-                    <label>${getContactText('contactForm.shipTo')} <span class="required">*</span></label>
-                    <input type="text" id="customerShipTo" name="ship-to" autocomplete="off" placeholder="${getContactText('contactForm.shipToPlaceholder')}" required>
+                    <label>${getContactText('contactForm.shipTo')}</label>
+                    <input type="text" id="customerShipTo" name="ship-to" autocomplete="off" placeholder="${getContactText('contactForm.shipToPlaceholder')}">
                 </div>
             </div>
             <div class="form-row">
