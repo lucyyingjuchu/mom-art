@@ -7,13 +7,8 @@
 // Originals are priced by size. To change the price of every work, change these numbers.
 // Chinese site shows NT$, English site shows US$. A price is rounded to NT$1,000 / US$100.
 // One work can be set by hand in its price field (a number in NT$, or text for "on request").
-const ORIGINAL_PRICING = {
-    showPrices: true,         // false hides every price
-    ntdPerUnit: 35000,        // NT$ per unit (Chinese site)
-    usdPerUnit: 1200,         // US$ per unit (English site)
-    unitCm: 30,               // one unit is 30 × 30 cm
-    onRequestFromUnits: 30    // this many units or more: "price on request"
-};
+// Prices of originals live in js/shared-rules.js (shared with the artwork pages)
+const ORIGINAL_PRICING = SharedRules.ORIGINAL_PRICING;
 
 class ChineseArtPortfolio {
     constructor() {
@@ -267,25 +262,9 @@ class ChineseArtPortfolio {
         return defaultValue;
     }
 
-    // Price of an original: { ntd, usd }, or null when it is "price on request".
-    // A number in the artwork's own price field (admin page / Excel) wins; any other
-    // text there, a missing or framed size, or a very large work means on request.
+    // Price of an original: { ntd, usd }, or null for "price on request" (js/shared-rules.js)
     originalPrice(artwork) {
-        const rule = ORIGINAL_PRICING;
-        const manual = String(artwork.price ?? '').trim();
-        let units;
-        if (manual) {
-            const ntd = /^[\d,\s]+$/.test(manual) ? parseInt(manual.replace(/\D/g, ''), 10) : 0;
-            units = ntd / rule.ntdPerUnit;
-        } else {
-            units = (parseFloat(artwork.heightCm) * parseFloat(artwork.widthCm)) / (rule.unitCm * rule.unitCm);
-            if (artwork.sizeIncludesFrame || units >= rule.onRequestFromUnits) return null;
-        }
-        if (!units) return null;
-        return {
-            ntd: Math.round((units * rule.ntdPerUnit) / 1000) * 1000,
-            usd: Math.round((units * rule.usdPerUnit) / 100) * 100
-        };
+        return SharedRules.originalPrice(artwork);
     }
 
     // What the visitor reads: { main: 'US$7,200', note: 'Price is for the painting. …' }
@@ -691,18 +670,8 @@ class ChineseArtPortfolio {
             contentContainer = section;
         }
         
-        // Create the list content
-        const thisYear = new Date().getFullYear();
-        const current = this.t('about.currentBadge');
-        const esc = (str) => String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        contentContainer.innerHTML = `<ul class="cv-list">${items.map(item => {
-            const m = String(item).match(/^(\d{4})\s+(.*)$/);
-            const isCurrent = /迄今|Present/.test(item) || sectionId === 'positions';
-            const recent = m && (thisYear - parseInt(m[1], 10) <= 2);
-            const year = m ? `<span class="cv-year">${m[1]}</span>` : '';
-            const badge = isCurrent && sectionId !== 'positions' ? `<span class="cv-badge">${esc(current)}</span>` : '';
-            return `<li class="${recent ? 'cv-recent' : ''}">${year}<span class="cv-text">${esc(m ? m[2] : item)}${badge}</span></li>`;
-        }).join('')}</ul>`;
+        // The list itself is built by js/shared-rules.js (also used for the deploy-time copy)
+        contentContainer.innerHTML = SharedRules.cvListHTML(sectionId, items, this.t('about.currentBadge'), new Date().getFullYear());
     }
 
     // Update lightbox text
@@ -1272,25 +1241,12 @@ class ChineseArtPortfolio {
 
     // Is this artwork finished enough to show publicly?
     isPublicReady(artwork) {
-        if (!artwork) return false;
-        if (artwork.hidden === true || artwork.hidden === 'true') return false;
-        if (String(artwork.status || '').toLowerCase() === 'draft') return false;
-        if (!(artwork.title || '').trim()) return false;
-        return this.hasRealImage(artwork);
+        return SharedRules.isPublicReady(artwork);   // js/shared-rules.js
     }
 
     // Helper method to check if artwork has a real image
     hasRealImage(artwork) {
-        // Check if artwork has non-empty image paths
-        const hasImagePath = (artwork.image && artwork.image.trim() !== '') || 
-                            (artwork.imageHigh && artwork.imageHigh.trim() !== '');
-        
-        // Also check if it's not pointing to placeholder
-        const isNotPlaceholder = artwork.image && 
-                                !artwork.image.includes('placeholder') && 
-                                artwork.image !== this.getPlaceholderImage();
-        
-        return hasImagePath && isNotPlaceholder;
+        return SharedRules.hasRealImage(artwork);   // js/shared-rules.js
     }
 
     // Helper method to shuffle array randomly
@@ -1519,6 +1475,15 @@ window.showSection = function(sectionId) {
     if (contact) window.openSubtab?.('about', 'contact');
     window.scrollTo({ top: 0 });
 };
+
+// Links from the artwork pages (/art/<code>/) open a section: /?section=news, about or faq
+(function openSectionFromURL() {
+    const section = new URLSearchParams(window.location.search).get('section');
+    if (!['news', 'about', 'faq'].includes(section)) return;
+    const go = () => window.showSection(section);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
+    else go();
+})();
 
 // Back-to-top button: gallery only, once the visitor has scrolled well down
 (function setupBackToTop() {

@@ -4,6 +4,14 @@
   "Yuan Chi-Jing" or any other spelling. Chinese: 袁之靜, art name 曉然 (Xiaoran).
 - `/` is the English page (index.html); `/zh/` is generated from it on deploy by
   `scripts/build-zh.js`. Chinese title/description live in that script.
+- `scripts/build-static.js` runs after it on every deploy and makes what search engines and AI
+  tools read without JavaScript: `/art/<code>/` and `/zh/art/<code>/` for every public artwork
+  (code = js/short-code.js, same as `/w/<code>`), the Exhibitions & News, About and CV text written
+  into both home pages, `sitemap.xml` and `llms.txt`. All of it is generated, not in git. Locally it
+  skips the home pages unless you pass `--home`; if you do, don't commit the filled index.html.
+- Which artworks are public and the price of an original are in `js/shared-rules.js`, used by the
+  site and the deploy script alike. Change prices there (`ORIGINAL_PRICING`).
+- `/w/<code>` (functions/short-link.js) keeps sending people to the lightbox; leave it that way.
 - Wording: say 水墨畫 (ink painting), not 國畫, in anything the site writes itself. Official names of
   past exhibitions, courses and societies (data/exhibitions.json, data/cv.json) stay as they were.
 - Colours: use only the variables in `css/palette.css` (paper, ink, seal red, Radix Bronze scale). Do not add new hex values.
