@@ -1,7 +1,10 @@
 [build]
   functions = "functions"
-  # Generates the Chinese page /zh/index.html from index.html (see scripts/build-zh.js)
-  command = "node scripts/build-zh.js"
+  # Generates the Chinese page /zh/index.html from index.html (see scripts/build-zh.js),
+  # then the pages search engines and AI tools read without JavaScript: one page per artwork
+  # (/art/<code>/, /zh/art/<code>/), the text of the home pages, sitemap.xml and llms.txt
+  # (see scripts/build-static.js). New artworks are picked up on every deploy.
+  command = "node scripts/build-zh.js && node scripts/build-static.js"
 
 [build.environment]
   SECRETS_SCAN_OMIT_PATHS = "js/contact-form.js"

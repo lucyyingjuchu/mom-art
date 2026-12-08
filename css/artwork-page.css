@@ -1,0 +1,124 @@
+/* One artwork on its own page: /art/<code>/ and /zh/art/<code>/ (made by scripts/build-static.js).
+   Quiet, like a page of a catalogue: the painting first, the label and the poem beside it.
+   Header and menu use the home page's own styles (css/site-inline.css); the title, poem and
+   note use the lightbox's (css/lightbox.css), so the words look the same in both places. */
+
+/* Header and menu are links here, not buttons */
+.art-page-body .logo-title-container,
+.art-page-body .header-icon,
+.art-page-body .nav-btn {
+    color: inherit;
+    text-decoration: none;
+}
+.art-page-body .header-icon { color: var(--warm-600); }
+.art-page-body .header-icon:hover { color: var(--seal); }
+.art-page-body .nav-btn { display: inline-block; color: var(--ink); }
+.art-page-body .logo { color: var(--ink); }
+.art-page-body a:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
+.art-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4.5rem;
+}
+
+.art-sheet {
+    display: grid;
+    gap: 2rem;
+}
+
+/* The painting: never cropped, square corners, no zoom on hover */
+.art-figure {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.art-figure img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 82vh;
+    background-color: var(--warm-100);
+    background-size: cover;   /* the blurred preview, until the painting arrives */
+}
+
+.art-info {
+    max-width: 34rem;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.art-info .artwork-title {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+}
+
+/* The label: year, size, mounting, series */
+.art-facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 1.5rem;
+    row-gap: 0.6rem;
+    margin: 0 0 1.5rem;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+.art-facts div { display: contents; }
+.art-facts dt { color: var(--warm-500); }
+.art-facts dd { margin: 0; color: var(--warm-600); }
+
+.art-info .artwork-description { margin-bottom: 1.75rem; }
+
+/* Collecting: the same words as the lightbox and its inquiry form */
+.art-collect {
+    margin: 0 0 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--warm-300);
+}
+.art-collect:empty { display: none; }
+.art-price {
+    color: var(--ink);
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+}
+.art-price-label {
+    color: var(--warm-500);
+    margin-right: 0.35rem;
+}
+.art-price-note,
+.art-prints {
+    color: var(--warm-500);
+    font-size: 0.9rem;   /* 14.4px */
+    line-height: 1.6;
+}
+.art-prints { margin-top: 0.75rem; color: var(--warm-600); }
+.art-sold { color: var(--seal); }
+
+/* Desktop: the painting on the left, the label on the right, like an open catalogue */
+@media (min-width: 900px) {
+    .art-page { padding-top: 2.5rem; }
+    .art-sheet {
+        grid-template-columns: minmax(0, 1fr) 22rem;
+        align-items: start;
+        gap: 3.5rem;
+    }
+    .art-info {
+        position: sticky;
+        top: 4.5rem;   /* below the sticky menu */
+        margin: 0;
+    }
+    /* Long horizontal works: the painting across the page, the label centred below */
+    .art-sheet.art-wide { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+    .art-wide .art-info { position: static; margin: 0 auto; max-width: 34rem; }
+}
+
+@media (max-width: 480px) {
+    .art-page { padding: 1.25rem 1rem 3.5rem; }
+    .art-sheet { gap: 1.5rem; }
+    .art-info .artwork-title { font-size: 1.4rem; }
+}

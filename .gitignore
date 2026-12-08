@@ -6,3 +6,8 @@ __pycache__/
 data/.excel_photos_tmp/
 zh/
 upload_log.txt
+# Made on every deploy by scripts/build-static.js
+art/
+css/site-inline.css
+sitemap.xml
+llms.txt
